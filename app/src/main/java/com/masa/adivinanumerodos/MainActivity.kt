@@ -18,9 +18,13 @@ import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
 
+    // Número secreto que el usuario debe adivinar.
     private var secretNumber = 0
-    private var maxNumber = 100 // Default difficulty
+    // Número máximo para la generación de números aleatorios (define la dificultad).
+    private var maxNumber = 100 // Dificultad por defecto
+    // Contador de intentos del usuario.
     private var attempts = 0
+    // Vista para la animación de confeti.
     private lateinit var konfettiView: KonfettiView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,6 +37,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        // Inicialización de las vistas.
         konfettiView = findViewById(R.id.konfettiView)
         val buttonBaja = findViewById<Button>(R.id.buttonBaja)
         val buttonMedia = findViewById<Button>(R.id.buttonMedia)
@@ -42,45 +47,51 @@ class MainActivity : AppCompatActivity() {
         val textViewInfo = findViewById<TextView>(R.id.textViewInfo)
         val buttonReset = findViewById<Button>(R.id.buttonReset)
 
+        // Inicia el juego por primera vez.
         resetGame()
 
+        // Listener para el botón de dificultad Baja.
         buttonBaja.setOnClickListener {
             maxNumber = 10
             resetGame()
             textViewInfo.text = getString(R.string.baja_selected)
         }
 
+        // Listener para el botón de dificultad Media.
         buttonMedia.setOnClickListener {
             maxNumber = 100
             resetGame()
             textViewInfo.text = getString(R.string.media_selected)
         }
 
+        // Listener para el botón de dificultad Alta.
         buttonAlta.setOnClickListener {
             maxNumber = 1000
             resetGame()
             textViewInfo.text = getString(R.string.alta_selected)
         }
 
+        // Listener para el botón de Comprobar.
         buttonComprobar.setOnClickListener {
             val numeroStr = editTextNumero.text.toString()
             if (numeroStr.isNotEmpty()) {
                 attempts++
                 val numero = numeroStr.toInt()
                 when {
-                    numero < secretNumber -> textViewInfo.text = getString(R.string.secret_is_higher)
-                    numero > secretNumber -> textViewInfo.text = getString(R.string.secret_is_lower)
-                    else -> {
+                    numero < secretNumber -> textViewInfo.text = getString(R.string.secret_is_higher) // Da una pista si el número es más bajo.
+                    numero > secretNumber -> textViewInfo.text = getString(R.string.secret_is_lower) // Da una pista si el número es más alto.
+                    else -> { // El usuario ha adivinado el número.
                         textViewInfo.text = getString(R.string.congratulations_attempts, attempts)
-                        showConfetti()
-                        playSound()
+                        showConfetti() // Muestra la animación de confeti.
+                        playSound() // Reproduce el sonido de campana.
                     }
                 }
             } else {
-                textViewInfo.text = getString(R.string.please_enter_number)
+                textViewInfo.text = getString(R.string.please_enter_number) // Pide al usuario que introduzca un número.
             }
         }
 
+        // Listener para el botón de Reset.
         buttonReset.setOnClickListener {
             resetGame()
             editTextNumero.text.clear()
@@ -88,11 +99,17 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Reinicia el juego, generando un nuevo número secreto y reiniciando el contador de intentos.
+     */
     private fun resetGame() {
         secretNumber = Random.nextInt(1, maxNumber + 1)
         attempts = 0
     }
 
+    /**
+     * Muestra una animación de confeti.
+     */
     private fun showConfetti() {
         val party = Party(
             speed = 0f,
@@ -106,9 +123,11 @@ class MainActivity : AppCompatActivity() {
         konfettiView.start(party)
     }
 
+    /**
+     * Reproduce un sonido de campana. Es necesario crear una carpeta 'raw' en 'res'
+     * y añadir un fichero de sonido 'bell_sound.mp3'.
+     */
     private fun playSound() {
-        // You need to create a 'raw' folder in 'res' and add a 'bell_sound.mp3' file.
-        // The following code will only work once you have the sound file in the correct directory.
         val soundResourceId = resources.getIdentifier("bell_sound", "raw", packageName)
         if (soundResourceId != 0) {
             val mediaPlayer = MediaPlayer.create(this, soundResourceId)
