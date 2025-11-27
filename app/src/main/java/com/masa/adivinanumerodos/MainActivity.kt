@@ -76,10 +76,19 @@ class MainActivity : AppCompatActivity() {
             val numeroStr = editTextNumero.text.toString()
             if (numeroStr.isNotEmpty()) {
                 attempts++
-                val numero = numeroStr.toInt()
+                //val numero = numeroStr.toInt()
                 when {
-                    numero < secretNumber -> textViewInfo.text = getString(R.string.secret_is_higher) // Da una pista si el número es más bajo.
-                    numero > secretNumber -> textViewInfo.text = getString(R.string.secret_is_lower) // Da una pista si el número es más alto.
+                    numeroStr.toInt() < secretNumber -> {
+                        textViewInfo.text = getString(R.string.secret_is_higher) + ". Número de intentos: " + attempts
+                        //textViewInfo.text = "${getString(R.string.secret_is_higher)}. Intentos: $attempts"
+                        //textViewInfo.text = getString(R.string.secret_is_higher)
+                        playFailSound()
+                    } // Da una pista si el número es más bajo.
+                    numeroStr.toInt() > secretNumber -> {
+                        textViewInfo.text = getString(R.string.secret_is_lower) + ". Número de intentos: " + attempts
+                        //textViewInfo.text = getString(R.string.secret_is_lower)
+                        playFailSound()
+                    } // Da una pista si el número es más alto.
                     else -> { // El usuario ha adivinado el número.
                         textViewInfo.text = getString(R.string.congratulations_attempts, attempts)
                         showConfetti() // Muestra la animación de confeti.
@@ -129,6 +138,17 @@ class MainActivity : AppCompatActivity() {
      */
     private fun playSound() {
         val soundResourceId = resources.getIdentifier("bell_sound", "raw", packageName)
+        if (soundResourceId != 0) {
+            val mediaPlayer = MediaPlayer.create(this, soundResourceId)
+            mediaPlayer?.start()
+            mediaPlayer?.setOnCompletionListener {
+                it.release()
+            }
+        }
+    }
+
+    private fun playFailSound() {
+        val soundResourceId = resources.getIdentifier("fail_sound", "raw", packageName)
         if (soundResourceId != 0) {
             val mediaPlayer = MediaPlayer.create(this, soundResourceId)
             mediaPlayer?.start()
