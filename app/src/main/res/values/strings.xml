@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">AdivinaNumeroDos</string>
+    <string name="baja_selected">Dificultad Baja seleccionada (1-10)</string>
+    <string name="media_selected">Dificultad Media seleccionada (1-100)</string>
+    <string name="alta_selected">Dificultad Alta seleccionada (1-1000)</string>
+    <string name="secret_is_higher">El número secreto es más alto</string>
+    <string name="secret_is_lower">El número secreto es más bajo</string>
+    <string name="congratulations">¡Felicidades! Adivinaste el número.</string>
+    <string name="congratulations_attempts">¡Felicidades! Adivinaste el número en %d intentos.</string>
+    <string name="please_enter_number">Por favor, introduce un número.</string>
+    <string name="game_restarted">Juego reiniciado. Nueva partida.</string>
+</resources>
